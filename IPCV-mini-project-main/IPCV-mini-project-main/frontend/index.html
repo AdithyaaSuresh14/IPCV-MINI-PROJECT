@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gun Detection using Python OpenCV (YOLO)</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header class="header">
+        <h1>Gun Detection using Python OpenCV</h1>
+        <p class="subtitle">Upload an image or capture from webcam. The backend runs YOLO and returns an annotated result.</p>
+      </header>
+
+      <section class="card">
+        <div class="row">
+          <div class="col">
+            <h2>Image Upload</h2>
+            <input id="fileInput" type="file" accept="image/*" />
+            <button id="uploadBtn" class="btn primary">Detect from Image</button>
+            <p class="hint">Supported: JPG, PNG, WebP</p>
+          </div>
+
+          <div class="col">
+            <h2>Webcam</h2>
+            <div class="webcam">
+              <video id="video" autoplay playsinline></video>
+              <canvas id="canvas" class="hidden"></canvas>
+            </div>
+            <div class="actions">
+              <button id="startCamBtn" class="btn">Start Webcam</button>
+              <button id="captureBtn" class="btn primary" disabled>Capture & Detect</button>
+              <button id="stopCamBtn" class="btn danger" disabled>Stop</button>
+            </div>
+            <p class="hint">If the browser asks: allow camera access.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Result</h2>
+        <div id="status" class="status neutral">Waiting for input…</div>
+
+        <div class="meta">
+          <div><span class="label">Confidence:</span> <span id="confidence">—</span></div>
+          <div><span class="label">Mode:</span> <span id="mode">—</span></div>
+        </div>
+
+        <div id="spinner" class="spinner hidden" aria-label="Loading">
+          <div class="dot"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+        </div>
+
+        <div class="image-wrap">
+          <img id="resultImg" alt="Annotated detection result" />
+        </div>
+
+        <div class="small">
+          Backend URL:
+          <input id="apiBase" type="text" value="http://127.0.0.1:5000" />
+        </div>
+      </section>
+
+      <footer class="footer">
+        <p>College-level Image Processing project • Flask + OpenCV + Ultralytics YOLO</p>
+      </footer>
+    </div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
